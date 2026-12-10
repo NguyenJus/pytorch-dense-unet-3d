@@ -75,6 +75,12 @@ def test_mypy_config_section_present() -> None:
     assert "mypy" in data.get("tool", {}), "Missing [tool.mypy] section"
 
 
+def test_mypy_python_version_accepts_numpy_stubs() -> None:
+    """numpy stubs use the 3.12 `type` statement; a lower target stops mypy (#27)."""
+    version = _load_pyproject()["tool"]["mypy"]["python_version"]
+    assert tuple(map(int, version.split("."))) >= (3, 12), version
+
+
 # ── 5. Dropped deps: pandas and torchaudio NOT present ───────────────────────
 
 

@@ -56,7 +56,8 @@ known-first-party = ["dense_unet_3d"]
 # ── mypy ──────────────────────────────────────────────────────────────────────
 
 [tool.mypy]
-python_version = "3.11"
+# numpy stubs use the PEP 695 `type` statement, which mypy rejects below 3.12 (#27).
+python_version = "3.12"
 strict = false
 warn_return_any = true
 warn_unused_ignores = true
